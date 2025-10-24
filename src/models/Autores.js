@@ -1,6 +1,7 @@
 const { Model, DataTypes } = require('sequelize');
 const bcryptjs = require('bcryptjs');
 
+//Model de Autores com seus atributos definidos
 class Autores extends Model {
     static init(sequelize) {
         super.init({

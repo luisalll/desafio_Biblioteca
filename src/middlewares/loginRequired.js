@@ -1,5 +1,6 @@
 const jwt = require('jsonwebtoken');
 
+//Função para garantir que um usuário esteja logado mas protegendo sua senha
 module.exports = (req, res, next) => {
     const { authorization } = req.headers;
 

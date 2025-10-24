@@ -9,6 +9,7 @@ const axios = require('axios');
 const { Op } = require('sequelize');
 
 module.exports = {
+    //Registro de material (livro/artigo/video)
     async register(req, res) {
         let materialCriado = null; 
         
@@ -122,6 +123,8 @@ module.exports = {
         }
     },
 
+    //Update no status do material (podendo ser: rascunho, publicado e arquivado)
+    //Só podendo ser feito pelo usuário que o cadastrou
     async update_status(req,res) {
         try {
             const { userId } = req;
@@ -170,6 +173,7 @@ module.exports = {
         }
     },
 
+    //Deletar material (só podendo ser feito pelo usuário que o cadastrou)
     async delete(req,res) {
         const { userId } = req;
         const { material_id, tipo } = req.params;
@@ -215,6 +219,7 @@ module.exports = {
 
     },
 
+    //Pesquisa de material por título, descrição e autor
     async search(req, res) {
         const { userId } = req;
         const { tipo } = req.params;

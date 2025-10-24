@@ -1,3 +1,4 @@
+//Conexão com a database
 module.exports = {
   dialect: 'postgres',
   host: process.env.DB_HOST,

@@ -1,6 +1,7 @@
 const { Model, DataTypes } = require('sequelize');
 const bcryptjs = require('bcryptjs');
 
+//Model de Usuários com seus atributos definidos
 class User extends Model {
     static init(sequelize) {
         super.init({
@@ -45,10 +46,12 @@ class User extends Model {
         });
     }
 
+    //Validação da senha
     passwordIsValid(senha) {
         return bcryptjs.compare(senha, this.senha);
     }
 
+    //Associações com as demais tabelas (livros, artigos e videos)
     static associate(models) {
         this.hasMany(models.Livros, { foreignKey: 'usuario_criador', as: 'usuario_livro' });
         this.hasMany(models.Artigos, { foreignKey: 'usuario_criador', as: 'usuario_artigo' });

@@ -1,6 +1,7 @@
 const { Model, DataTypes } = require('sequelize');
 const bcryptjs = require('bcryptjs');
 
+//Model de Artigos com seus atributos definidos
 class Artigos extends Model {
     static init(sequelize) {
         super.init({
@@ -50,6 +51,7 @@ class Artigos extends Model {
 
     }
 
+    //Associações com as demais tabelas (autor e usuário)
     static associate(models) {
         this.belongsTo(models.Autores, { foreignKey: "autor"});
         this.belongsTo(models.User, { foreignKey: "usuario_criador", as: "user"});

@@ -1,6 +1,7 @@
 const Autor = require('../models/Autores.js')
 
 module.exports = {
+    //Registro de autores
     async register(req,res) {
         try {
             const {
@@ -48,6 +49,7 @@ module.exports = {
         }
     },
 
+    //Mostrar autor específico por Id
     async show(req,res) {
         const { autor_id } = req.params;
 
@@ -60,6 +62,7 @@ module.exports = {
         return res.json(autor);
     },
 
+    //Listagem de autores por paginação
     async list(req,res) {
         try {
             const page = parseInt(req.query.page) || 1;

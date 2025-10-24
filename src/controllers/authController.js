@@ -33,6 +33,7 @@ module.exports = {
         }
     },
 
+    //Login de usuários que retorna token
     async login(req, res) {
         try {
         

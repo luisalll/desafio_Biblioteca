@@ -1,3 +1,4 @@
+//Rodando a aplicação
 const express = require('express');
 const routes = require('./routes.js');
 
