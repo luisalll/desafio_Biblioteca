@@ -1,0 +1,59 @@
+const { Model, DataTypes } = require('sequelize');
+const bcryptjs = require('bcryptjs');
+
+class Artigos extends Model {
+    static init(sequelize) {
+        super.init({
+            titulo: {
+                type: DataTypes.STRING(100),
+                allowNull: false,
+                validate: {
+                    len: {
+                        args: [3, 100],
+                        msg: 'Títulos precisam ter mais de 3 caracteres',
+                    },
+                },
+            },
+            descricao: {
+                type: DataTypes.STRING(1000),
+                allowNull: true
+            },
+            status: {
+                type: DataTypes.STRING(10),
+                allowNull: false,
+                validate: {
+                    isIn: {
+                        args: [['rascunho', 'publicado', 'arquivado']],
+                        msg: 'O status deve ser "rascunho", "publicado" ou "arquivado".',
+                    },
+                }
+            },
+            autor: {
+                type: DataTypes.INTEGER,
+                allowNull: false
+            },
+            usuario_criador: {
+                type: DataTypes.INTEGER,
+                allowNull: false
+            },
+            doi: {
+                type: DataTypes.STRING(100),
+                allowNull: false,
+                unique: true,
+            },
+        }, {
+            sequelize,
+            tableName: 'artigos',
+            createdAt: 'created_at',
+            updatedAt: 'updated_at'
+        })
+
+    }
+
+    static associate(models) {
+        this.belongsTo(models.Autores, { foreignKey: "autor"});
+        this.belongsTo(models.User, { foreignKey: "usuario_criador", as: "user"});
+    }
+}
+
+module.exports = Artigos;
